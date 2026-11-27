@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>초록생활 | 식물 관리 도우미</title>
+<style>
+:root{--green:#286044;--deep:#183d2c;--mint:#eaf4ec;--cream:#f7f8f2;--ink:#24332a;--muted:#68766d;--line:#dce6dc;--white:#fff;--orange:#fff2df}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(120deg,#183d2c,#397451);color:white;padding:28px 6vw 34px}
+.top{max-width:1100px;margin:auto}.brand{font-size:14px;letter-spacing:2px;opacity:.85}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h1{font-size:clamp(30px,5vw,46px);margin:12px 0 8px}.hero p{margin:0;color:#e2eee5;line-height:1.6}.leaf{font-size:72px;opacity:.9}
+main{max-width:1100px;margin:25px auto;padding:0 20px 50px}.intro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{display:block;color:var(--green);font-size:22px;margin-bottom:4px}.stat span{font-size:13px;color:var(--muted)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.controls input,.controls select{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink)}.controls input{flex:1;min-width:210px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:26px 0 14px}.section-title h2{margin:0;font-size:22px}.section-title small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.plant{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:.18s;min-height:190px}.plant:hover{transform:translateY(-3px);box-shadow:0 8px 24px #193c2912;border-color:#a9c6ae}.plant .emoji{font-size:34px}.plant h3{margin:10px 0 5px}.plant p{color:var(--muted);font-size:13px;margin:0 0 12px}.tag{display:inline-block;background:var(--mint);color:var(--green);border-radius:20px;padding:5px 9px;font-size:11px;margin:3px 3px 0 0}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px}.panel h2{margin:0 0 8px}.muted{color:var(--muted);font-size:14px;line-height:1.6}.detail-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}.detail-head .emoji{font-size:48px}.detail-head h2{margin:0}.detail-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.info{background:#f6f9f5;border-radius:13px;padding:15px}.info h3{font-size:14px;color:var(--green);margin:0 0 8px}.info p,.info li{font-size:13px;line-height:1.65;margin:0}.info ul{padding-left:18px;margin:0}.notice{background:var(--orange);padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.6;margin-top:14px}
+.tip-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tip{background:white;border:1px solid var(--line);padding:16px;border-radius:14px}.tip b{display:block;margin-bottom:6px;color:var(--green)}.tip span{font-size:13px;line-height:1.55;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:white;border-radius:16px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.intro{grid-template-columns:1fr}.tip-list{grid-template-columns:1fr}.hero .leaf{font-size:48px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}.hero{align-items:flex-start}.leaf{display:none}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand">GREEN LIFE · PLANT CARE</div>
+<div class="hero"><div><h1>초록생활 🌱</h1><p>식물마다 다른 물 주기와 관리 방법을 확인하고<br>건강하게 키워 보세요.</p></div><div class="leaf">🪴</div></div>
+</div></header>
+<main>
+<section class="intro">
+<div class="stat"><b>식물별 맞춤 관리</b><span>종류에 따라 다른 물 주기와 환경 확인</span></div>
+<div class="stat"><b>문제 해결 가이드</b><span>잎 변색, 시듦 등 자주 생기는 문제 정리</span></div>
+<div class="stat"><b>초보자도 쉽게</b><span>관리할 때 주의할 점을 한눈에 확인</span></div>
+</section>
+<div class="section-title"><h2>어떤 식물을 키우고 있나요?</h2><small id="count"></small></div>
+<div class="controls">
+<input id="search" type="search" placeholder="식물 이름 검색 (예: 몬스테라)">
+<select id="category"><option value="전체">전체 식물</option><option value="관엽식물">관엽식물</option><option value="채소">채소</option><option value="허브">허브</option><option value="수생식물">수생식물</option><option value="꽃">꽃</option></select>
+<select id="difficulty"><option value="전체">난이도 전체</option><option value="쉬움">쉬움</option><option value="보통">보통</option><option value="어려움">어려움</option></select>
+</div>
+<div class="grid" id="plants"></div>
+<section class="panel" id="detail" aria-live="polite">
+<h2>🌿 식물을 선택해 봐!</h2><p class="muted">위 목록에서 식물 카드를 누르면 물 주기, 햇빛, 주의사항과 자주 생기는 문제를 확인할 수 있어.</p>
+</section>
+<div class="section-title"><h2>식물 관리 기본 팁</h2></div>
+<div class="tip-list">
+<div class="tip"><b>💧 흙을 먼저 확인하기</b><span>달력에 적힌 날짜만 보고 물을 주기보다 흙의 마른 정도를 확인해. 화분 크기와 계절에 따라 물 주는 시기가 달라져.</span></div>
+<div class="tip"><b>☀️ 햇빛은 천천히 적응</b><span>그늘에서 키우던 식물을 갑자기 강한 직사광선에 두면 잎이 상할 수 있어. 밝은 곳으로 조금씩 옮겨 줘.</span></div>
+<div class="tip"><b>🪴 배수구 확인하기</b><span>화분 밑 배수구가 막히면 뿌리가 오래 젖어 있을 수 있어. 받침에 고인 물은 비워 주는 게 좋아.</span></div>
+</div>
+</main>
+<footer>식물 상태와 실내 환경에 따라 관리 방법은 달라질 수 있어요. 흙 상태와 잎 상태를 함께 확인하세요.</footer>
+<script>
+const plants=[
+{name:"바질",emoji:"🌿",category:"허브",level:"보통",water:"흙 표면이 마르기 시작하면 물을 줘. 보통 2~3일 간격일 수 있지만 더운 날과 화분 크기에 따라 달라져. 흙이 계속 축축하지 않게 해.",light:"햇빛을 하루 여러 시간 충분히 받는 곳이 좋아. 실내에서는 햇빛이 잘 드는 창가에 둬.",temp:"따뜻한 환경을 좋아하고 추위에 약해. 찬바람이 드는 곳은 피하기.",care:["물을 줄 때 잎보다 흙에 직접 주는 것이 좋아.","줄기 끝을 조금씩 잘라 주면 곁가지가 자라 풍성해질 수 있어.","통풍이 잘되게 하고 흙이 물에 잠긴 상태로 오래 있지 않게 해."],problems:[["잎이 축 처짐","물이 부족하거나 반대로 과습으로 뿌리가 약해졌을 수 있어. 먼저 흙의 마른 정도를 확인해."],["잎이 노랗게 변함","과습, 빛 부족 또는 영양 부족 등이 원인일 수 있어."],["줄기가 길고 가늘어짐","햇빛이 부족할 가능성이 커. 더 밝은 곳으로 조금씩 옮겨 줘."]]},
+{name:"양파",emoji:"🧅",category:"채소",level:"쉬움",water:"싹이 자라는 동안 흙이 마르지 않도록 관리하되 흙 표면이 축축하게 고여 있지는 않게 해. 화분에서는 겉흙이 마르기 시작할 때 물을 줘.",light:"햇빛이 잘 드는 곳에서 잘 자라. 실내에서 키운다면 밝은 창가가 좋아.",temp:"서늘한 기후에서도 자라지만 생육 단계와 품종에 따라 적정 온도가 달라져.",care:["배수가 잘되는 흙을 사용해.","물을 너무 많이 주면 구근이 썩을 수 있어.","잎이 자랄 공간을 확보하고 주변 잡초를 정리해 줘."],problems:[["잎 끝이 마름","물이 부족하거나 비료가 너무 많거나 염류가 쌓였을 수 있어."],["잎이 노랗게 변함","과습, 영양 부족 또는 자연스러운 생육 단계 변화일 수 있어."],["구근이 물러짐","흙이 너무 젖어 있거나 배수가 나쁠 수 있어. 배수 상태를 확인해."]]},
+{name:"강낭콩",emoji:"🫘",category:"채소",level:"쉬움",water:"싹이 트고 자라는 동안 흙이 마르지 않게 관리해. 겉흙이 마르면 물을 주되 화분 밑으로 물이 빠지도록 하고 받침의 물은 비워 줘.",light:"햇빛이 충분히 드는 곳이 좋아. 빛이 부족하면 줄기만 길게 자랄 수 있어.",temp:"따뜻한 환경에서 잘 자라며 서리와 낮은 온도에 약해.",care:["씨앗을 심은 뒤 흙이 지나치게 젖지 않도록 해.","덩굴성 품종은 지지대를 세워 줄기가 감고 올라가게 해.","꽃이 피고 꼬투리가 생길 때 물이 부족하지 않도록 살펴봐."],problems:[["싹이 나오지 않음","흙이 너무 건조하거나 과습하거나 온도가 맞지 않을 수 있어. 씨앗 상태와 흙을 확인해."],["잎이 노랗게 변함","물 빠짐 불량, 영양 부족 또는 뿌리 문제일 수 있어."],["줄기만 길게 자람","햇빛이 부족할 수 있어. 햇빛이 더 잘 드는 곳으로 옮겨 줘."]]},
+{name:"개구리밥",emoji:"🍀",category:"수생식물",level:"쉬움",water:"항상 물 위에 떠서 자라는 식물이므로 물이 마르지 않게 유지해. 증발로 수위가 낮아지면 깨끗한 물을 보충해 줘.",light:"밝은 빛을 좋아하지만 강한 직사광선으로 물 온도가 지나치게 올라가지 않도록 주의해.",temp:"너무 차갑거나 뜨거운 물은 피하고 안정적인 실내 온도를 유지해.",care:["깨끗한 용기와 물을 사용하고 물이 심하게 오염되지 않게 해.","번식이 빠르므로 너무 빽빽해지면 일부를 덜어 내 줘.","물속에 세제나 비료 등 다른 물질이 들어가지 않도록 해."],problems:[["잎이 노랗게 변함","빛이나 영양 상태가 맞지 않거나 물이 오염됐을 수 있어."],["개체 수가 줄어듦","빛이 부족하거나 물 온도·수질이 적절하지 않을 수 있어."],["물이 탁해짐","먹이 찌꺼기나 유기물이 쌓였을 수 있어. 용기와 물을 깨끗하게 관리해."]]},
+{name:"해바라기",emoji:"🌻",category:"꽃",level:"보통",water:"씨앗이 싹트고 어린 모종일 때는 흙이 마르지 않게 해. 자리를 잡은 뒤에는 겉흙이 마르면 화분 흙 깊숙이 물을 줘.",light:"햇빛을 매우 좋아해. 하루 대부분 햇빛이 드는 장소가 적합해.",temp:"따뜻하고 햇빛이 충분한 환경에서 잘 자라. 강한 바람에는 줄기가 꺾이지 않도록 주의해.",care:["키가 크게 자라므로 충분한 공간과 깊은 화분을 준비해.","키가 큰 품종은 지지대를 세워 쓰러지지 않게 해.","물을 줄 때 잎보다 흙에 주고 배수가 잘되는지 확인해."],problems:[["줄기가 휘거나 쓰러짐","햇빛이 부족하거나 바람이 강하거나 지지대가 필요할 수 있어."],["잎이 시들고 마름","물이 부족하거나 뿌리가 과습으로 손상됐을 수 있어. 흙을 확인해."],["꽃이 작거나 피지 않음","햇빛과 생육 공간이 부족하거나 성장 환경이 적절하지 않을 수 있어."]]}
+];
+const list=document.getElementById('plants'), search=document.getElementById('search'), category=document.getElementById('category'), difficulty=document.getElementById('difficulty'), detail=document.getElementById('detail');
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const filtered=plants.filter(p=>(p.name.toLowerCase().includes(q))&&(category.value==="전체"||p.category===category.value)&&(difficulty.value==="전체"||p.level===difficulty.value));
+ document.getElementById('count').textContent=`${filtered.length}개 식물`;
+ list.innerHTML=filtered.length?filtered.map(p=>`<article class="plant" tabindex="0" role="button" aria-label="${p.name} 관리 정보 보기" data-name="${p.name}"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p>${p.category} · 관리 난이도 ${p.level}</p><span class="tag">💧 ${p.water.split('.')[0]}</span><span class="tag">자세히 보기 →</span></article>`).join(''):'<div class="empty">검색 결과가 없어. 다른 이름으로 검색해 봐!</div>';
+ list.querySelectorAll('.plant').forEach(el=>{const open=()=>showDetail(plants.find(p=>p.name===el.dataset.name));el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+}
+function showDetail(p){
+ detail.innerHTML=`<div class="detail-head"><div class="emoji">${p.emoji}</div><div><h2>${p.name}</h2><p>${p.category} · 관리 난이도 ${p.level}</p></div></div>
+ <div class="info-grid">
+ <div class="info"><h3>💧 물 주는 시기</h3><p>${p.water}</p></div>
+ <div class="info"><h3>☀️ 햇빛</h3><p>${p.light}</p></div>
+ <div class="info"><h3>🌡️ 온도</h3><p>${p.temp}</p></div>
+ <div class="info"><h3>🧤 관리할 때 주의할 점</h3><ul>${p.care.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ </div>
+ <div class="section-title"><h2>자주 생기는 문제와 해결 방향</h2></div>
+ <div class="info-grid">${p.problems.map(x=>`<div class="info"><h3>⚠️ ${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
+ <div class="notice"><b>꼭 기억해!</b> 물 주기 간격은 정해진 규칙이 아니야. 계절, 화분 크기, 흙 종류, 햇빛과 실내 온도에 따라 달라지므로 물을 주기 전에 흙 상태를 먼저 확인해.</div>`;
+ detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+[search,category,difficulty].forEach(el=>el.addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
